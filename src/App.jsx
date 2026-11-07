@@ -4,7 +4,6 @@ import Lenis from "lenis";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
-import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
@@ -18,7 +17,6 @@ export default function App() {
   const lenisRef = useRef();
 
   useEffect(() => {
-    // Preload images
     const criticalImages = [portrait, logo];
     let loadedCount = 0;
     criticalImages.forEach((src) => {
@@ -31,16 +29,12 @@ export default function App() {
       if (img.complete) img.onload();
     });
 
-    // Initialize Lenis
     if (!loading) {
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        orientation: 'vertical',
+        orientation: "vertical",
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 2,
-        infinite: false,
       });
 
       function raf(time) {
@@ -57,6 +51,11 @@ export default function App() {
   return (
     <>
       <SEO />
+      {/* Silicon Valley Ambient Backdrop */}
+      <div className="tech-grid-bg" />
+      <div className="ambient-glow-1" />
+      <div className="ambient-glow-2" />
+
       <AnimatePresence mode="wait">
         {loading ? (
           <IntentPause 
@@ -69,14 +68,13 @@ export default function App() {
             key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="relative bg-background text-white selection:bg-[#60a5fa] selection:text-black"
+            transition={{ duration: 0.8 }}
+            className="relative z-10 text-slate-100 selection:bg-[#38bdf8] selection:text-[#07090e]"
           >
             <Navbar />
             <main>
               <Hero />
               <About />
-              <Projects />
               <Contact />
               <Footer />
             </main>
@@ -86,6 +84,3 @@ export default function App() {
     </>
   );
 }
-
-
-

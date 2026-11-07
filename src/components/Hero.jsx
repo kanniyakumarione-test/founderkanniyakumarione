@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight, Sparkles, ShieldCheck, MapPin, Globe } from "lucide-react";
 import portrait from "../assets/profile-optimized.jpg";
 
 export default function Hero() {
@@ -7,118 +8,130 @@ export default function Hero() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-  };
-
   return (
-    <section id="home" className="flex items-center justify-center pt-24 md:pt-32 pb-16 overflow-hidden relative">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <section id="home" className="pt-32 md:pt-44 pb-20 md:pb-28 relative">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
+          {/* Left Column: Executive Typography & Badges */}
           <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="z-10 text-center lg:text-left space-y-12 md:space-y-16"
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-8 text-center lg:text-left"
           >
-            <motion.div variants={itemVariants} className="space-y-6 md:space-y-8">
-              <span className="tag mb-4">Founder & CEO</span>
-              <h1 className="premium-gradient-text leading-[0.9] tracking-[-0.05em]">
-                Connecting <br />
-                The <span className="italic font-normal text-white">Community</span> Of <br />
-                <span className="text-[#60a5fa]">Kanyakumari.</span>
-              </h1>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="max-w-2xl mx-auto lg:mx-0 space-y-12">
-              <p className="text-lg md:text-2xl text-white/50 font-light leading-relaxed text-balance">
-                I'm <span className="text-white font-medium">Roshinth Sojan</span>. 
-                Founder and CEO at Kanniyakumarione, building the ultimate local directory, tourism guide, and smart city portal for our district.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
-                <button onClick={() => scrollTo("projects")} className="button-primary w-full sm:w-auto">
-                  View Platform
-                </button>
-                <button onClick={() => scrollTo("contact")} className="button-secondary w-full sm:w-auto">
-                  Get in Touch
-                </button>
-              </div>
-              <div className="flex justify-center lg:justify-start pt-2">
-                <a 
-                  href="https://roshinth-sojan-portfolio.vercel.app/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-xs uppercase tracking-widest font-semibold text-white/40 hover:text-[#60a5fa] transition-colors"
-                >
-                  Explore My Personal Portfolio →
-                </a>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              variants={itemVariants}
-              className="flex justify-center lg:justify-start gap-12 md:gap-20 pt-12 border-t border-white/5"
-            >
-              {[
-                { label: "Local Listings", value: "500+" },
-                { label: "Community Platforms", value: "05" },
-                { label: "District Users", value: "10k+" }
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-3xl font-bold text-white mb-1">{stat.value}</p>
-                  <p className="text-xs uppercase tracking-widest text-[#60a5fa]">{stat.label}</p>
-                </div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Portrait - Modern Redesign */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            className="relative w-full max-w-sm mx-auto lg:ml-auto lg:mr-0 group mt-10 lg:mt-0"
-          >
-            <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl z-10">
-              <motion.div
-                initial={{ scale: 1.1, filter: "brightness(0.8)" }}
-                animate={{ scale: 1, filter: "brightness(1.1)" }}
-                transition={{ duration: 1.5 }}
-                className="w-full h-full"
-              >
-                <img 
-                  src={portrait} 
-                  alt="Roshinth Sojan" 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </motion.div>
-              
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030712]/80 via-transparent to-transparent" />
+            {/* Tech Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs font-semibold tracking-wider uppercase mono-accent shadow-[0_0_15px_rgba(56,189,248,0.15)]">
+              <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
+              Founder & Chief Executive Officer
             </div>
 
-            {/* Float Element - Redesigned */}
-            <motion.div 
-              initial={{ x: 20, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="absolute -bottom-6 -left-6 md:-left-12 p-6 glass-panel max-w-[240px] z-20 shadow-2xl"
-            >
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                <p className="text-[10px] uppercase tracking-widest text-[#60a5fa] font-bold">Mission</p>
+            {/* Main Headline */}
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
+              Architecting the <br />
+              <span className="bg-gradient-to-r from-white via-slate-200 to-sky-400 bg-clip-text text-transparent">
+                Digital Infrastructure
+              </span> <br />
+              of Kanyakumari.
+            </h1>
+
+            {/* Executive Bio */}
+            <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              I’m <strong className="text-white font-semibold">Roshinth Sojan</strong>. Leading the design and deployment of 
+              <span className="text-sky-300"> Kanniyakumari One</span> — uniting local commerce, municipal resources, tourism, and smart connectivity into one modern district-scale ecosystem.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="https://www.kanniyakumarione.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-executive-primary w-full sm:w-auto"
+              >
+                <span>Launch Official Portal</span>
+                <ArrowUpRight size={18} />
+              </a>
+              <button
+                onClick={() => scrollTo("about")}
+                className="btn-executive-ghost w-full sm:w-auto"
+              >
+                District Vision
+              </button>
+              <button
+                onClick={() => scrollTo("contact")}
+                className="btn-executive-ghost w-full sm:w-auto"
+              >
+                Connect With Me
+              </button>
+            </div>
+
+            {/* High-Tech Metric Counters */}
+            <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-white mono-accent tracking-tight">
+                  500+
+                </div>
+                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
+                  Verified Listings
+                </div>
               </div>
-              <p className="text-sm font-medium text-white/90 leading-relaxed">
-                Empowering Kanyakumari through digital connectivity.
-              </p>
-            </motion.div>
+              <div className="space-y-1 border-x border-white/10 px-4">
+                <div className="text-2xl sm:text-3xl font-bold text-sky-400 mono-accent tracking-tight">
+                  100%
+                </div>
+                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
+                  District Coverage
+                </div>
+              </div>
+              <div className="space-y-1">
+                <div className="text-2xl sm:text-3xl font-bold text-emerald-400 mono-accent tracking-tight">
+                  10k+
+                </div>
+                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
+                  Connected Users
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Column: Executive Portrait with Titanium Glass Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 relative max-w-md mx-auto w-full"
+          >
+            {/* Tech Framing Box */}
+            <div className="relative rounded-3xl p-2 bg-gradient-to-b from-sky-500/20 via-white/5 to-transparent border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)]">
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-900">
+                <img
+                  src={portrait}
+                  alt="Roshinth Sojan - Founder & CEO"
+                  className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-95 hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-transparent to-transparent opacity-80" />
+                
+                {/* Overlay Badge */}
+                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-200">
+                  <MapPin size={12} className="text-sky-400" />
+                  Kanyakumari, TN, IN
+                </div>
+
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-slate-950/70 backdrop-blur-md border border-white/10">
+                  <p className="text-xs text-sky-400 font-semibold uppercase tracking-wider mono-accent">
+                    Executive Mission
+                  </p>
+                  <p className="text-sm font-medium text-white/95 mt-1 leading-snug">
+                    Unifying our district’s heritage, citizens, and commerce through seamless digital innovation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Glowing Corner Accents */}
+            <div className="absolute -top-4 -right-4 w-24 h-24 bg-sky-500/20 blur-2xl pointer-events-none" />
+            <div className="absolute -bottom-4 -left-4 w-28 h-28 bg-blue-600/20 blur-2xl pointer-events-none" />
           </motion.div>
 
         </div>
@@ -126,6 +139,3 @@ export default function Hero() {
     </section>
   );
 }
-
-
-

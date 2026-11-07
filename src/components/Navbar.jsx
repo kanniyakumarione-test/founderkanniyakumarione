@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight, Compass, Home, Mail } from "lucide-react";
 import logo from "../assets/logo-optimized.png";
 
 const sections = [
-  { label: "Home", id: "home" },
-  { label: "Vision", id: "about" },
-  { label: "Platforms", id: "projects" },
+  { label: "Overview", id: "home", icon: Home },
+  { label: "Vision", id: "about", icon: Compass },
+  { label: "Contact", id: "contact", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -17,12 +17,12 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
-      const allSections = [...sections, { id: "contact", label: "Contact" }];
-      const activeSection = allSections.find(s => {
+      const allSections = sections;
+      const activeSection = allSections.find((s) => {
         const el = document.getElementById(s.id);
         if (!el) return false;
         const r = el.getBoundingClientRect();
-        return r.top <= 200 && r.bottom >= 200;
+        return r.top <= 250 && r.bottom >= 250;
       });
       if (activeSection) setActive(activeSection.id);
     };
@@ -37,108 +37,131 @@ export default function Navbar() {
 
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 w-full z-[100] transition-all duration-700 ${
-          scrolled ? "py-4 bg-[#030712]/70 backdrop-blur-2xl border-b border-white/10 shadow-lg" : "py-8"
+      <header
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+          scrolled
+            ? "py-3 bg-[#07090e]/85 backdrop-blur-xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]"
+            : "py-5 sm:py-6 bg-transparent"
         }`}
       >
-        <div className="container mx-auto px-6 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 flex items-center justify-between">
           
-          {/* LOGO */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="flex items-center gap-4 cursor-pointer group z-[101]"
+          {/* Brand Logo */}
+          <div
             onClick={() => scrollTo("home")}
+            className="flex items-center gap-3 cursor-pointer group"
           >
-            <div className="relative h-10 w-10">
-               <img src={logo} alt="Logo" className="h-full w-full object-contain relative z-10" />
-               <div className="absolute inset-0 bg-[#60a5fa]/30 blur-xl opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="relative h-9 w-9 rounded-xl p-1 bg-white/5 border border-white/10 group-hover:border-[#38bdf8]/40 transition-colors">
+              <img src={logo} alt="Kanniyakumari One" className="h-full w-full object-contain" />
+              <div className="absolute inset-0 bg-[#38bdf8]/20 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
-            <span className="text-xl font-bold tracking-tight text-white group-hover:text-[#60a5fa] transition-all">
-              Kanniyakumari One
-            </span>
-          </motion.div>
+            <div className="flex flex-col">
+              <span className="text-base font-bold tracking-tight text-white group-hover:text-[#38bdf8] transition-colors leading-none">
+                Kanniyakumari One
+              </span>
+              <span className="text-[10px] tracking-wider uppercase text-slate-400 mono-accent mt-0.5">
+                Executive Portal
+              </span>
+            </div>
+          </div>
 
-          {/* =========================================
-              DESKTOP LINKS (Hidden on Mobile)
-              ========================================= */}
-          <div className="hidden md:flex items-center gap-12 lg:gap-16">
-            {sections.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollTo(item.id)}
-                className={`relative text-xs uppercase tracking-widest font-semibold transition-all duration-500 hover:text-white ${
-                  active === item.id ? "text-[#60a5fa]" : "text-white/40"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-            
-            <button
-              onClick={() => scrollTo("contact")}
-              className={`px-6 py-2.5 border text-xs font-bold uppercase tracking-widest transition-all duration-500 rounded-full shadow-lg ${
-                active === "contact" 
-                  ? "bg-[#3b82f6] border-[#3b82f6] text-white" 
-                  : "bg-white/5 border-white/10 text-white hover:bg-[#3b82f6] hover:border-[#3b82f6]"
-              }`}
+          {/* Desktop Nav Controls */}
+          <div className="hidden md:flex items-center gap-8">
+            <nav className="flex items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md">
+              {sections.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
+                    active === item.id
+                      ? "bg-[#38bdf8]/15 text-[#38bdf8] border border-[#38bdf8]/30 shadow-[0_0_12px_rgba(56,189,248,0.25)]"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+
+            <a
+              href="https://www.kanniyakumarione.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide bg-gradient-to-r from-sky-500/20 to-blue-600/20 border border-sky-400/30 text-sky-300 hover:border-sky-400 hover:text-white transition-all shadow-[0_0_20px_rgba(56,189,248,0.15)]"
             >
-              Contact
+              Live Portal
+              <ArrowUpRight size={14} />
+            </a>
+          </div>
+
+          {/* Modern Floating Toggle for Mobile */}
+          <div className="flex md:hidden items-center gap-2.5">
+            <a
+              href="https://www.kanniyakumarione.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/15 border border-sky-400/30 text-sky-300 inline-flex items-center gap-1"
+            >
+              Portal <ArrowUpRight size={12} />
+            </a>
+
+            <button
+              className="text-white p-2 rounded-xl bg-white/5 border border-white/10 hover:border-sky-400/40 transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle Navigation"
+            >
+              {isOpen ? <X size={20} className="text-[#38bdf8]" /> : <Menu size={20} />}
             </button>
           </div>
 
-          {/* =========================================
-              MOBILE MENU TOGGLE
-              ========================================= */}
-          <button 
-            className="md:hidden text-white p-2 relative z-[101] bg-white/5 border border-white/10 rounded-full backdrop-blur-md"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle Menu"
-          >
-            {isOpen ? <X size={24} strokeWidth={1.5} className="text-[#60a5fa]" /> : <Menu size={24} strokeWidth={1.5} />}
-          </button>
-
         </div>
-      </nav>
 
-      {/* =========================================
-          MOBILE FULLSCREEN MENU OVERLAY
-          ========================================= */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[90] bg-[#030712]/98 backdrop-blur-3xl md:hidden flex flex-col items-center justify-center px-6"
-          >
-            <div className="w-full max-w-sm space-y-8">
-              {[...sections, { id: "contact", label: "Contact" }].map((item, i) => (
-                <motion.button
-                  key={item.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: i * 0.1, duration: 0.4 }}
-                  onClick={() => scrollTo(item.id)}
-                  className="w-full group text-center block"
-                >
-                  <span className={`block text-3xl font-bold tracking-tight transition-all duration-300 ${active === item.id ? "text-[#60a5fa]" : "text-white/60 group-hover:text-white"}`}>
-                    {item.label}
-                  </span>
-                  {active === item.id && (
-                    <motion.div layoutId="mobile-indicator" className="w-12 h-[2px] bg-[#60a5fa] mx-auto mt-4 rounded-full" />
-                  )}
-                </motion.button>
-              ))}
-            </div>
-            
-            {/* Ambient Mobile Glow */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-[#3b82f6]/20 blur-[120px] rounded-full pointer-events-none" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Premium Floating Glass Sheet for Mobile */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="md:hidden mx-4 mt-3 rounded-2xl bg-[#0c1017]/95 backdrop-blur-2xl border border-white/10 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
+            >
+              <div className="flex flex-col gap-2">
+                {sections.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = active === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => scrollTo(item.id)}
+                      className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
+                        isActive
+                          ? "bg-sky-500/15 text-[#38bdf8] border border-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.15)]"
+                          : "text-slate-300 hover:text-white hover:bg-white/5"
+                      }`}
+                    >
+                      <Icon size={18} className={isActive ? "text-[#38bdf8]" : "text-slate-500"} />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+
+                <div className="pt-3 mt-1 border-t border-white/10">
+                  <a
+                    href="https://www.kanniyakumarione.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-semibold tracking-wide btn-executive-primary"
+                  >
+                    <span>Launch kanniyakumarione.com</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

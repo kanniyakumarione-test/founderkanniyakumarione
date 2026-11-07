@@ -1,81 +1,95 @@
 import { motion } from "framer-motion";
+import { Compass, Store, Siren, Activity, CheckCircle2 } from "lucide-react";
+
+const pillars = [
+  {
+    icon: Store,
+    tag: "Commercial Gateway",
+    title: "Local Commerce & Listings",
+    desc: "Direct integration for district merchants, artisans, and registered enterprises to establish transparent digital presence.",
+  },
+  {
+    icon: Compass,
+    tag: "Tourism Architecture",
+    title: "Tourism & Cultural Heritage",
+    desc: "An intelligent, curated district guide highlighting landmarks, hospitality destinations, and regional heritage for global travelers.",
+  },
+  {
+    icon: Siren,
+    tag: "Civic Safety",
+    title: "Emergency & Municipal Hub",
+    desc: "Instant verified directory of emergency services, healthcare facilities, police networks, and municipal contact lines.",
+  },
+  {
+    icon: Activity,
+    tag: "Smart District",
+    title: "Smart Infrastructure",
+    desc: "Real-time updates, local civic news, public initiatives, and utility guides driving Kanyakumari into a connected smart region.",
+  },
+];
 
 export default function About() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1, ease: [0.16, 1, 0.3, 1] } }
-  };
-
   return (
-    <section id="about" className="relative py-16 md:py-24 overflow-hidden">
-      {/* Structural Accent */}
-      <div className="absolute left-0 top-0 w-[1px] h-full bg-gradient-to-b from-transparent via-white/5 to-transparent" />
-
-      <motion.div 
-        className="container mx-auto px-6 flex flex-col lg:grid lg:grid-cols-[1fr,1fr] gap-20 md:gap-32"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <div className="space-y-12 h-fit">
-          <motion.div variants={itemVariants} className="glass-panel p-10 md:p-14 relative overflow-hidden group">
-            <div className="relative z-10 space-y-10">
-              <div className="w-fit">
-                <span className="tag">Platform Vision</span>
-              </div>
-              <h2 className="premium-gradient-text leading-tight">
-                Empowering <br />
-                Kanyakumari <br /> 
-                Digitally.
-              </h2>
-              
-              <div className="space-y-8 pt-4">
-                <p className="text-xl md:text-2xl font-light text-white/80 leading-snug">
-                  Building a unified ecosystem for local businesses, tourism, and community resources.
-                </p>
-                <div className="h-[1px] w-16 bg-[#60a5fa]/50" />
-                <p className="text-base text-white/50 font-light leading-relaxed">
-                  I oversee Kanniyakumari One to bridge the gap between people and essential local services, promoting regional tourism and providing crucial information to residents and visitors alike.
-                </p>
-              </div>
+    <section id="about" className="py-24 md:py-32 relative">
+      <div className="max-w-7xl mx-auto px-6">
+        
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 md:mb-20">
+          <div className="space-y-4 max-w-2xl">
+            <div className="executive-pill">
+              Strategic Vision
             </div>
-          </motion.div>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+              A Unified Digital Ecosystem for Kanyakumari.
+            </h2>
+          </div>
+          <p className="text-slate-300 text-base sm:text-lg max-w-lg leading-relaxed">
+            Eliminating fragmentation across local services by developing a trusted, high-performance central backbone that serves every resident and visitor.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-          {[
-            { tag: "Directory", title: "Local Businesses", desc: "Connecting customers with trusted local shops, services, and professionals across the district." },
-            { tag: "Guide", title: "Tourism & Travel", desc: "Providing a complete guide to Kanyakumari's beautiful tourist spots, hotels, and attractions." },
-            { tag: "Safety", title: "Emergency Info", desc: "Ensuring community safety with quick access to hospital, police, and emergency contact details." },
-            { tag: "News", title: "Smart City Updates", desc: "Keeping everyone informed with the latest updates and resources for our growing smart city." }
-          ].map((item, i) => (
-            <motion.div 
-              key={item.title}
-              variants={itemVariants}
-              className="glass-panel p-8 group flex flex-col justify-between hover:-translate-y-2 transition-transform duration-500"
-            >
-              <div className="space-y-6">
-                <span className="text-[10px] uppercase tracking-widest text-[#60a5fa] font-bold bg-[#3b82f6]/10 px-3 py-1.5 rounded-full inline-block">
-                  {item.tag}
-                </span>
-                <h4 className="text-xl text-white font-bold tracking-tight">{item.title}</h4>
-                <p className="text-sm text-white/60 leading-relaxed font-light">
-                  {item.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+        {/* 4 Core Pillars Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {pillars.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="titan-card p-8 sm:p-10 flex flex-col justify-between group"
+              >
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-400/20 flex items-center justify-center text-sky-400 group-hover:scale-110 group-hover:bg-sky-500/20 transition-all duration-300">
+                      <Icon size={24} />
+                    </div>
+                    <span className="text-[11px] font-mono tracking-wider text-slate-400 uppercase">
+                      Pillar 0{idx + 1}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="text-xs font-semibold text-sky-400 uppercase tracking-wider mono-accent">
+                      {item.tag}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight group-hover:text-sky-300 transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
-      </motion.div>
+
+      </div>
     </section>
   );
 }
-
-
-

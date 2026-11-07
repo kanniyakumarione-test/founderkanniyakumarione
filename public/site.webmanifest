@@ -1,8 +1,20 @@
 {
-  "name": "Roshinth Portfolio",
-  "short_name": "Roshinth",
+  "name": "Kanniyakumari One | Founder & CEO",
+  "short_name": "KK One Founder",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617"
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/og-image.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

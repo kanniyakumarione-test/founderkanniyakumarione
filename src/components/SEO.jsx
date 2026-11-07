@@ -5,7 +5,7 @@ export default function SEO({ title, description, image, url, type = "website" }
   const fullTitle = title ? `${title} | ${siteTitle}` : siteTitle;
   const siteDescription = "Roshinth Sojan, Founder & CEO of Kanniyakumari One, building the ultimate local directory, tourism guide, and smart city portal for Kanyakumari.";
   const metaDescription = description || siteDescription;
-  const siteImage = "https://founder.kanniyakumarione.com/assets/kanniyakumarione%20logo.png";
+  const siteImage = "https://founder.kanniyakumarione.com/og-image.png";
   const metaImage = image || siteImage;
   const siteUrl = "https://founder.kanniyakumarione.com/";
   const metaUrl = url || siteUrl;
@@ -29,11 +29,7 @@ export default function SEO({ title, description, image, url, type = "website" }
     },
     "image": siteImage,
     "sameAs": [
-      "https://roshinth-sojan-portfolio.vercel.app/",
       "https://www.kanniyakumarione.com/",
-      "https://services.kanniyakumarione.com/",
-      "https://tamilbible.kanniyakumarione.com/",
-      "https://twitter.com/kanniyakumarione",
       "https://www.linkedin.com/in/roshinth-sojan-846880264/"
     ],
     "description": "Founder and CEO of Kanniyakumari One, the official website for local business listings, tourism, services, and community resources in Kanyakumari district.",
