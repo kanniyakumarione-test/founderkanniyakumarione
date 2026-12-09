@@ -15,18 +15,14 @@ export default function SEO({ title, description, image, url, type = "website" }
     "@type": "Person",
     "name": "Roshinth Sojan",
     "jobTitle": "Founder & CEO",
-    "organization": {
+    "worksFor": {
       "@type": "Organization",
       "name": "Kanniyakumari One",
       "url": "https://www.kanniyakumarione.com/"
     },
     "url": siteUrl,
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+91-7358847752",
-      "contactType": "Contact",
-      "email": "kanniyakumarione@gmail.com"
-    },
+    "email": "mailto:kanniyakumarione@gmail.com",
+    "telephone": "+91-7358847752",
     "image": siteImage,
     "sameAs": [
       "https://www.kanniyakumarione.com/",

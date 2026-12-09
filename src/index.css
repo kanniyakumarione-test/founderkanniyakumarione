@@ -1,196 +1,143 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg-carbon: #07090e;
-  --bg-surface: rgba(13, 18, 29, 0.7);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-cyan: rgba(56, 189, 248, 0.3);
-  --neon-cyan: #38bdf8;
-  --neon-cobalt: #2563eb;
-  --neon-emerald: #10b981;
+  --bg-pure: #050506;
+  --bg-bento: #0b0b0e;
+  --bg-bento-hover: #111116;
+  --border-bento: rgba(255, 255, 255, 0.09);
+  --border-bento-hover: rgba(255, 255, 255, 0.22);
+  --text-main: #ffffff;
+  --text-muted: #9ca3af;
 }
 
 html {
-  background: var(--bg-carbon);
+  background-color: var(--bg-pure);
   scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-carbon);
-  color: #f8fafc;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-pure);
+  color: var(--text-main);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
 }
 
-/* Silicon Valley Executive Tech Grid & Ambient Glows */
-.tech-grid-bg {
+/* Subtle Modern Top Radial Spotlight */
+.spatial-spotlight {
+  position: fixed;
+  top: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 520px;
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.16) 0%, rgba(16, 185, 129, 0.06) 45%, transparent 72%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle Dot Matrix Background */
+.dot-matrix-bg {
   position: fixed;
   inset: 0;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 30%, black 40%, transparent 80%);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 25%, black 20%, transparent 78%);
   pointer-events: none;
   z-index: 0;
 }
 
-.ambient-glow-1 {
-  position: fixed;
-  top: -10%;
-  left: 15%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(56, 189, 248, 0.05) 50%, transparent 70%);
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
+/* Modern Display Font */
+.font-display {
+  font-family: "Bricolage Grotesque", "Inter", sans-serif;
+  letter-spacing: -0.035em;
 }
 
-.ambient-glow-2 {
-  position: fixed;
-  bottom: 10%;
-  right: 5%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(99, 102, 241, 0.06) 50%, transparent 70%);
-  filter: blur(140px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Headings with Executive Tech Typo */
-h1, h2, h3, h4 {
-  font-family: "Space Grotesk", sans-serif;
-  letter-spacing: -0.03em;
-}
-
-.mono-accent {
+.font-mono-tech {
   font-family: "JetBrains Mono", monospace;
 }
 
-/* High-Tech Executive Badges */
-.executive-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  background: rgba(56, 189, 248, 0.06);
-  border: 1px solid rgba(56, 189, 248, 0.25);
-  color: #38bdf8;
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.08);
-}
-
-/* Modern Titanium / Frosted Glass Cards */
-.titan-card {
-  background: linear-gradient(135deg, rgba(16, 24, 39, 0.65) 0%, rgba(9, 14, 23, 0.85) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+/* Bento Card Surface */
+.bento-card {
+  background: linear-gradient(180deg, rgba(16, 16, 21, 0.9) 0%, rgba(10, 10, 13, 0.95) 100%);
+  border: 1px solid var(--border-bento);
+  border-radius: 24px;
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
-.titan-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.4), transparent);
-  opacity: 0;
-  transition: opacity 0.4s ease;
+.bento-card:hover {
+  border-color: var(--border-bento-hover);
+  background: linear-gradient(180deg, rgba(22, 22, 29, 0.95) 0%, rgba(12, 12, 16, 0.98) 100%);
 }
 
-.titan-card:hover {
-  border-color: rgba(56, 189, 248, 0.3);
-  transform: translateY(-4px);
-  box-shadow: 0 30px 60px -20px rgba(56, 189, 248, 0.15);
-}
-
-.titan-card:hover::before {
-  opacity: 1;
-}
-
-/* Button Variants */
-.btn-executive-primary {
+/* High-Contrast Modern Pill Buttons */
+.btn-modern-solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.8rem;
-  font-family: "Space Grotesk", sans-serif;
+  gap: 0.5rem;
+  padding: 0.85rem 1.65rem;
+  font-family: "Inter", sans-serif;
   font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: 0.02em;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 25px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #050506;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 
-.btn-executive-primary:hover {
-  background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 0 35px rgba(56, 189, 248, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+.btn-modern-solid:hover {
+  background: #e4e4e7;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -8px rgba(255, 255, 255, 0.35);
 }
 
-.btn-executive-ghost {
+.btn-modern-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.8rem;
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 600;
-  font-size: 0.92rem;
-  letter-spacing: 0.02em;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  color: #e2e8f0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  transition: all 0.3s ease;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.25s ease;
   cursor: pointer;
 }
 
-.btn-executive-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(56, 189, 248, 0.35);
+.btn-modern-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  transform: translateY(-2px);
 }
 
-/* Custom Executive Scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #07090e;
+  background: #050506;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: rgba(255, 255, 255, 0.3);
 }

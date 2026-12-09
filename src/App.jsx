@@ -31,7 +31,7 @@ export default function App() {
 
     if (!loading) {
       const lenis = new Lenis({
-        duration: 1.2,
+        duration: 1.15,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         orientation: "vertical",
         smoothWheel: true,
@@ -51,25 +51,23 @@ export default function App() {
   return (
     <>
       <SEO />
-      {/* Silicon Valley Ambient Backdrop */}
-      <div className="tech-grid-bg" />
-      <div className="ambient-glow-1" />
-      <div className="ambient-glow-2" />
+      <div className="spatial-spotlight" />
+      <div className="dot-matrix-bg" />
 
       <AnimatePresence mode="wait">
         {loading ? (
-          <IntentPause 
-            key="welcome" 
-            ready={imagesLoaded} 
-            onDone={() => setLoading(false)} 
+          <IntentPause
+            key="welcome"
+            ready={imagesLoaded}
+            onDone={() => setLoading(false)}
           />
         ) : (
-          <motion.div 
+          <motion.div
             key="content"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative z-10 text-slate-100 selection:bg-[#38bdf8] selection:text-[#07090e]"
+            transition={{ duration: 0.6 }}
+            className="relative z-10 text-white selection:bg-white selection:text-black"
           >
             <Navbar />
             <main>

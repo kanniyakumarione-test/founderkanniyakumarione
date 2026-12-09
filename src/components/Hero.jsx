@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, ShieldCheck, MapPin, Globe } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import portrait from "../assets/profile-optimized.jpg";
 
 export default function Hero() {
@@ -9,129 +9,164 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="pt-32 md:pt-44 pb-20 md:pb-28 relative">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+    <section id="home" className="pt-20 sm:pt-28 pb-12 sm:pb-16 relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        
+        {/* Modern Bento Grid Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
           
-          {/* Left Column: Executive Typography & Badges */}
+          {/* Main Hero Bento Tile (Left 7 cols) */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-8 text-center lg:text-left"
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 bento-card p-7 sm:p-11 flex flex-col justify-between gap-8"
           >
-            {/* Tech Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-400 text-xs font-semibold tracking-wider uppercase mono-accent shadow-[0_0_15px_rgba(56,189,248,0.15)]">
-              <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
-              Founder & Chief Executive Officer
+            <div className="space-y-6">
+              {/* Live Founder Pill */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span>Founder & CEO · Kanniyakumari One</span>
+              </div>
+
+              {/* Bold Tight-Tracked Modern Headline */}
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold text-white leading-[1.04]">
+                Connecting{" "}
+                <span className="bg-gradient-to-r from-white via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                  Kanyakumari’s
+                </span>{" "}
+                Digital Future.
+              </h1>
+
+              {/* Concise Modern Bio */}
+              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
+                I’m <span className="text-white font-medium">Roshinth Sojan</span>. Building{" "}
+                <span className="text-white font-medium">Kanniyakumari One</span> — the district’s unified digital hub for local businesses, tourism, and essential civic connectivity.
+              </p>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
-              Architecting the <br />
-              <span className="bg-gradient-to-r from-white via-slate-200 to-sky-400 bg-clip-text text-transparent">
-                Digital Infrastructure
-              </span> <br />
-              of Kanyakumari.
-            </h1>
-
-            {/* Executive Bio */}
-            <p className="text-lg sm:text-xl text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              I’m <strong className="text-white font-semibold">Roshinth Sojan</strong>. Leading the design and deployment of 
-              <span className="text-sky-300"> Kanniyakumari One</span> — uniting local commerce, municipal resources, tourism, and smart connectivity into one modern district-scale ecosystem.
-            </p>
-
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href="https://www.kanniyakumarione.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-executive-primary w-full sm:w-auto"
+                className="btn-modern-solid w-full sm:w-auto"
               >
-                <span>Launch Official Portal</span>
-                <ArrowUpRight size={18} />
+                <span>Visit Official Portal</span>
+                <ArrowUpRight size={16} />
               </a>
               <button
                 onClick={() => scrollTo("about")}
-                className="btn-executive-ghost w-full sm:w-auto"
+                className="btn-modern-ghost w-full sm:w-auto"
               >
-                District Vision
+                Our Vision
               </button>
               <button
                 onClick={() => scrollTo("contact")}
-                className="btn-executive-ghost w-full sm:w-auto"
+                className="btn-modern-ghost w-full sm:w-auto"
               >
-                Connect With Me
+                Get in Touch
               </button>
-            </div>
-
-            {/* High-Tech Metric Counters */}
-            <div className="grid grid-cols-3 gap-6 pt-10 border-t border-white/10 max-w-xl mx-auto lg:mx-0">
-              <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-bold text-white mono-accent tracking-tight">
-                  500+
-                </div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                  Verified Listings
-                </div>
-              </div>
-              <div className="space-y-1 border-x border-white/10 px-4">
-                <div className="text-2xl sm:text-3xl font-bold text-sky-400 mono-accent tracking-tight">
-                  100%
-                </div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                  District Coverage
-                </div>
-              </div>
-              <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-bold text-emerald-400 mono-accent tracking-tight">
-                  10k+
-                </div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">
-                  Connected Users
-                </div>
-              </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Executive Portrait with Titanium Glass Frame */}
+          {/* Portrait Bento Tile (Right 5 cols) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 relative max-w-md mx-auto w-full"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 bento-card p-6 sm:p-8 flex flex-col items-center justify-between gap-6 text-center"
           >
-            {/* Tech Framing Box */}
-            <div className="relative rounded-3xl p-2 bg-gradient-to-b from-sky-500/20 via-white/5 to-transparent border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)]">
-              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-900">
-                <img
-                  src={portrait}
-                  alt="Roshinth Sojan - Founder & CEO"
-                  className="w-full h-full object-cover object-top filter contrast-[1.05] brightness-95 hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-transparent to-transparent opacity-80" />
-                
-                {/* Overlay Badge */}
-                <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-medium text-slate-200">
-                  <MapPin size={12} className="text-sky-400" />
-                  Kanyakumari, TN, IN
-                </div>
+            {/* Top Row: Location & Status */}
+            <div className="w-full flex items-center justify-between">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-zinc-300">
+                <MapPin size={12} className="text-emerald-400" />
+                <span>Kanyakumari, IN</span>
+              </div>
+              <span className="font-mono-tech text-[11px] text-zinc-400 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10">
+                FOUNDER
+              </span>
+            </div>
 
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-slate-950/70 backdrop-blur-md border border-white/10">
-                  <p className="text-xs text-sky-400 font-semibold uppercase tracking-wider mono-accent">
-                    Executive Mission
-                  </p>
-                  <p className="text-sm font-medium text-white/95 mt-1 leading-snug">
-                    Unifying our district’s heritage, citizens, and commerce through seamless digital innovation.
-                  </p>
+            {/* Medium Circular Portrait with Halo Ring */}
+            <div className="relative my-2">
+              <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-indigo-500/25 via-white/10 to-emerald-400/25 blur-xl opacity-75 pointer-events-none" />
+              <div className="relative w-44 h-44 sm:w-48 sm:h-48 rounded-full p-1.5 bg-gradient-to-b from-white/25 via-white/10 to-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900 border border-white/10">
+                  <img
+                    src={portrait}
+                    alt="Roshinth Sojan - Founder & CEO of Kanniyakumari One"
+                    className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                  />
                 </div>
+                <span
+                  title="Active"
+                  className="absolute bottom-3 right-3 h-4 w-4 rounded-full bg-emerald-400 border-[3px] border-[#0b0b0e] shadow-md"
+                />
               </div>
             </div>
 
-            {/* Glowing Corner Accents */}
-            <div className="absolute -top-4 -right-4 w-24 h-24 bg-sky-500/20 blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-4 -left-4 w-28 h-28 bg-blue-600/20 blur-2xl pointer-events-none" />
+            {/* Bottom Identity Block */}
+            <div className="w-full pt-4 border-t border-white/10 flex items-center justify-between text-left">
+              <div>
+                <p className="font-display text-lg font-bold text-white leading-tight">
+                  Roshinth Sojan
+                </p>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Founder & Chief Executive Officer
+                </p>
+              </div>
+              <span className="text-[11px] font-mono-tech text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-1 rounded-full">
+                KK ONE
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Bottom Metric Bento Row */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 bento-card p-6 flex items-center justify-between"
+          >
+            <div>
+              <p className="font-display text-3xl sm:text-4xl font-bold text-white">500+</p>
+              <p className="text-xs text-zinc-400 mt-1">Verified Local Listings</p>
+            </div>
+            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">
+              DIRECTORY
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 bento-card p-6 flex items-center justify-between"
+          >
+            <div>
+              <p className="font-display text-3xl sm:text-4xl font-bold text-white">100%</p>
+              <p className="text-xs text-zinc-400 mt-1">District Coverage</p>
+            </div>
+            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300">
+              NETWORK
+            </span>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 bento-card p-6 flex items-center justify-between"
+          >
+            <div>
+              <p className="font-display text-3xl sm:text-4xl font-bold text-white">10k+</p>
+              <p className="text-xs text-zinc-400 mt-1">Monthly Community Reach</p>
+            </div>
+            <span className="text-[11px] font-mono-tech px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300">
+              ACTIVE
+            </span>
           </motion.div>
 
         </div>
